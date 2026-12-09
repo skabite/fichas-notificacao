@@ -1,10 +1,9 @@
 // ==UserScript==
 // @name         SIGSS — Extrator de dados de identificação
 // @namespace    https://skabite.github.io/fichas-notificacao/
-// @version      0.5.1
+// @version      0.5.2
 // @description  Lê os dados de identificação do prontuário já aberto na tela, abre o app Evoluções e Termos já preenchido ou exporta como JSON. Não faz nenhuma requisição própria.
-// @downloadURL  https://skabite.github.io/fichas-notificacao/sigss/sigss-identificacao.user.js
-// @updateURL    https://skabite.github.io/fichas-notificacao/sigss/sigss-identificacao.user.js
+// @downloadURL  none
 // @include      http://gestaosaude.santamaria.rs.gov.br:8080/sigss/*
 // @include      http://gestaosaude.santamaria.rs.gov.br/sigss/*
 // @include      https://gestaosaude.santamaria.rs.gov.br*/sigss/*
