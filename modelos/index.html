@@ -72,6 +72,7 @@ button{cursor:pointer}
 /* paciente em atendimento (só na memória desta página) */
 .pacbar{display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px;background:var(--accent-soft);border-radius:10px;padding:5px 6px 5px 14px;font-size:14px}
 .pacbar span{flex:1 1 14em;min-width:0}
+.pacbar.vazia{background:none;border:1px dashed var(--line);color:var(--muted)}
 .lnk{border:0;background:none;color:var(--accent);font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px;min-height:36px;padding:0 8px;border-radius:8px}
 
 /* procedimento */
@@ -102,6 +103,7 @@ button{cursor:pointer}
 .calc{font:500 16px var(--mono);color:var(--accent);padding-block:8px}
 .rot{font-size:14px;font-weight:700}
 .ajuda{color:var(--muted);font-size:13px}
+.ajuda.erro{color:var(--blank-ink);font-weight:700}
 
 .ed{display:flex;flex-direction:column;gap:14px;padding-bottom:16px}
 .dica{margin:0;color:var(--muted);font-size:14px}
@@ -561,17 +563,123 @@ function textoPac(){
   return temPaciente() ? 'Há dados de paciente preenchidos' : 'Sem dados de paciente';
 }
 function barraPaciente(){
-  if (!temPaciente()) return null;
   const d = el('div', 'pacbar');
-  const s = el('span'); s.innerHTML = textoPac();
+  const s = el('span');
+  const c = el('button', 'lnk', 'Colar do SIGSS'); c.type = 'button'; c.onclick = abrirColar;
   const b = el('button', 'lnk', 'Novo paciente'); b.type = 'button'; b.onclick = novoPaciente;
-  d.append(s, b); return d;
+  d.append(s, c, b); pintaPac(d); return d;
 }
-function atualizaPac(){ const b = document.getElementById('pacbar'); if (b) b.firstChild.innerHTML = textoPac(); }
-function novoPaciente(){
-  [pac, estado, auto, escolha, marcado].forEach(o => Object.keys(o).forEach(k => delete o[k]));
-  rota(); toast('Dados do paciente apagados');
+function pintaPac(d){
+  const tem = temPaciente();
+  d.classList.toggle('vazia', !tem);
+  d.firstChild.innerHTML = textoPac();
+  d.lastChild.hidden = !tem;
 }
+function atualizaPac(){ const b = document.getElementById('pacbar'); if (b) pintaPac(b); }
+function limpaPaciente(){ [pac, estado, auto, escolha, marcado].forEach(o => Object.keys(o).forEach(k => delete o[k])); }
+function novoPaciente(){ limpaPaciente(); rota(); toast('Dados do paciente apagados'); }
+
+/* ---------- dados do SIGSS ----------
+   Lê o texto do botão "Copiar JSON" do userscript do SIGSS (repositório Extrator, pasta sigss-userscript).
+   É o mesmo formato que o preenchedor de fichas lê. Se o userscript mudar o nome de um campo, mudar aqui também.
+   Os dados vão só para a memória desta página, como se tivessem sido digitados. */
+const HORAS_VELHA = 12;
+const digitos = s => String(s ?? '').replace(/\D/g, '');
+const limpo = s => String(s ?? '').replace(/\s+/g, ' ').trim();
+function cpfValido(c){
+  if (c.length !== 11 || /^(\d)\1{10}$/.test(c)) return false;
+  for (let n = 9; n < 11; n++){
+    let s = 0; for (let i = 0; i < n; i++) s += Number(c[i]) * (n + 1 - i);
+    if ((s * 10 % 11) % 10 !== Number(c[n])) return false;
+  }
+  return true;
+}
+function dataSigss(s){
+  s = limpo(s);
+  let m = s.match(/^(\d{2})\/(\d{2})\/(\d{4})/); if (m) return `${m[1]}/${m[2]}/${m[3]}`;
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return `${m[3]}/${m[2]}/${m[1]}`;
+  return '';
+}
+const pareceSigss = t => /"_meta"/.test(t) && /"identificacao"/.test(t);
+function lerSigss(texto){
+  let d;
+  try { d = JSON.parse(String(texto).replace(/^﻿/, '').trim()); }
+  catch(e){ return { erro: 'Não reconheci o texto colado. No SIGSS, clique em Copiar JSON de novo e cole aqui.' }; }
+  if (!d || typeof d !== 'object' || !d.identificacao || typeof d.identificacao !== 'object' || !/sigss/i.test(limpo(d._meta && d._meta.origem)))
+    return { erro: 'Este texto não veio do painel do SIGSS. Lá, clique em Copiar JSON e cole aqui.' };
+  const id = d.identificacao, res = d.residencia || {}, con = d.contato || {}, nat = d.naturalidade || {}, vin = d.vinculo || {};
+  const v = {}, avisos = [];
+  const poe = (k, x) => { x = limpo(x); if (x) v[k] = x; };
+  poe('nome', id.nome);
+  poe('nasc', dataSigss(id.data_nascimento));
+  const cpf = digitos(id.cpf);
+  if (cpf){
+    v.cpf = cpf.length === 11 ? cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4') : cpf;
+    if (!cpfValido(cpf)) avisos.push('o CPF do cadastro é inválido');
+  }
+  poe('rg', id.rg);
+  poe('cns', digitos(id.cns));
+  const fone = digitos(con.telefone_completo) || digitos(con.telefone);
+  if (fone) v.telefone = fone.length === 11 ? fone.replace(/(\d{2})(\d{5})(\d{4})/, '($1) $2-$3')
+    : fone.length === 10 ? fone.replace(/(\d{2})(\d{4})(\d{4})/, '($1) $2-$3') : fone;
+  const cep = digitos(res.cep);
+  if (cep) v.cep = cep.length === 8 ? cep.replace(/(\d{5})(\d{3})/, '$1-$2') : cep;
+  // o userscript separa rua, número e complemento de um texto só; quando a separação é palpite, vai o texto como veio
+  const partes = [res.logradouro, res.numero, res.complemento].map(limpo).filter(Boolean).join(', ');
+  const rua = res.confianca === 'alta' ? partes : (limpo(res.endereco_bruto) || partes);
+  const cidade = [limpo(res.municipio), limpo(res.uf).toUpperCase()].filter(Boolean).join('/');
+  poe('endereco', [rua, limpo(res.bairro), cidade].filter(Boolean).join(', '));
+  poe('naturalidade', [limpo(nat.municipio), limpo(nat.uf).toUpperCase()].filter(Boolean).join('/'));
+  poe('ocupacao', vin.ocupacao_cbo); poe('profissao', vin.ocupacao_cbo);
+  if (!v.nome) avisos.push('veio sem o nome');
+  const quando = Date.parse(limpo(d._meta.extraido_em));
+  if (isNaN(quando)) avisos.push('não diz quando foi copiado');
+  else {
+    const h = (Date.now() - quando) / 36e5;
+    if (h > HORAS_VELHA) avisos.push(`foi copiado há ${h >= 48 ? Math.floor(h / 24) + ' dias' : Math.floor(h) + ' horas'}`);
+  }
+  return { v, avisos };
+}
+// paciente com outro nome: começa do zero, como em "Novo paciente"; mesmo paciente: só atualiza os dados dele
+function aplicarSigss(r){
+  if (cheio(pac.nome) && norm(limpo(pac.nome)) !== norm(r.v.nome || '')) limpaPaciente();
+  Object.assign(pac, r.v);
+  Object.keys(estado).forEach(id => { const m = modelo(id); if (m) sincroniza(m, estado[id]); });
+  rota();
+  const quem = r.v.nome ? `Dados de ${r.v.nome.split(' ')[0]} preenchidos` : 'Dados preenchidos';
+  if (r.avisos.length) toast(`${quem}. Confira: ${r.avisos.join(', ')}.`, 7000);
+  else toast(`${quem}. Confira antes de imprimir.`);
+}
+function abrirColar(){
+  sheetCtx = null;
+  document.getElementById('sh-t').textContent = 'Colar do SIGSS';
+  const ajuda = document.getElementById('sh-a');
+  const dica = 'Com o paciente aberto no SIGSS, clique em Copiar JSON no painel do canto da tela e cole aqui (Ctrl+V). Os dados não ficam salvos.';
+  ajuda.textContent = dica; ajuda.classList.remove('erro');
+  const box = document.getElementById('sh-c'); box.innerHTML = '';
+  const w = el('div', 'inp');
+  const ta = document.createElement('textarea'); ta.placeholder = 'Cole aqui'; ta.setAttribute('aria-label', 'Texto copiado do SIGSS');
+  ta.addEventListener('input', () => {
+    if (!cheio(ta.value)){ ajuda.textContent = dica; ajuda.classList.remove('erro'); return; }
+    const r = lerSigss(ta.value);
+    if (r.erro){ ajuda.textContent = r.erro; ajuda.classList.add('erro'); return; }
+    fecharSheet(); aplicarSigss(r);
+  });
+  w.append(ta); box.append(w);
+  document.getElementById('sh-prox').hidden = true;
+  veu.hidden = false; sheet.hidden = false;
+  ta.focus();
+}
+// Ctrl+V fora de um campo: se for o texto do SIGSS, preenche direto
+document.addEventListener('paste', e => {
+  const t = e.target;
+  if (t && (t.closest && t.closest('input, textarea, [contenteditable]'))) return;
+  const txt = e.clipboardData ? e.clipboardData.getData('text') : '';
+  if (!pareceSigss(txt)) return;
+  e.preventDefault();
+  const r = lerSigss(txt);
+  if (r.erro) toast(r.erro, 5000); else { fecharSheet(); aplicarSigss(r); }
+});
 
 /* ---------- tela inicial ---------- */
 function renderInicio(){
@@ -977,6 +1085,7 @@ function abrirSheet(m, v, c){
   if (!c) return;
   sheetCtx = {m, v, c};
   document.getElementById('sh-t').textContent = c.rotulo + (c.sufixo && c.tipo !== 'opcoes' ? ` (${c.sufixo})` : '');
+  document.getElementById('sh-a').classList.remove('erro');
   document.getElementById('sh-a').textContent = c.ajuda || (c.paciente ? 'Não fica salvo. Aparece nos outros documentos enquanto esta página estiver aberta.' : c.perfil ? 'Fica salvo neste aparelho e vale para todos os documentos.' : c.lembrar ? 'Fica salvo neste aparelho para a próxima vez.' : c.opcional ? 'Pode ficar em branco.' : '');
   const box = document.getElementById('sh-c'); box.innerHTML = '';
   const ctl = controle(m, c, v, (val, como) => {
@@ -1023,7 +1132,7 @@ function copiaAntiga(txt){
   ta.remove(); return ok;
 }
 let tt;
-function toast(msg){ const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, 2600); }
+function toast(msg, ms){ const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => { t.hidden = true; }, ms || 2600); }
 
 /* ---------- navegação ---------- */
 function rota(){
