@@ -21,6 +21,7 @@ Ferramentas de apoio à APS (medicina de família, Santa Maria – RS).
 ## Preferências do usuário
 
 - Layout em tons pastéis e limpo, só com o essencial na tela.
+- Paleta (escolhida por ele em 09/12/2026): off-white quente, laranja pastel claro, cinza um pouco mais claro que o grafite e preto. No app, laranja marca o que está selecionado, o botão principal e o campo que falta preencher; bege neutro marca o campo preenchido. Vale também para a página do favorito (`sigss/modelo.html`) e para o painel do userscript do SIGSS. As variáveis ficam no `:root` do `modelos/index.html`, com a versão escura logo abaixo; contraste conferido (texto 4,5:1 ou mais).
 - Datas sempre em dd/mm/aaaa, inclusive nos termos.
 - Texto sem marcas de texto gerado por IA:
   - sem comparações frequentes ("mais X que Y", "em vez de", "X, mas não Y");

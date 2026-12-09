@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         SIGSS — Extrator de dados de identificação
 // @namespace    https://skabite.github.io/fichas-notificacao/
-// @version      0.5.0
+// @version      0.5.1
 // @description  Lê os dados de identificação do prontuário já aberto na tela, abre o app Evoluções e Termos já preenchido ou exporta como JSON. Não faz nenhuma requisição própria.
 // @downloadURL  https://skabite.github.io/fichas-notificacao/sigss/sigss-identificacao.user.js
 // @updateURL    https://skabite.github.io/fichas-notificacao/sigss/sigss-identificacao.user.js
@@ -292,7 +292,7 @@
         origem: 'SIGSS / prontuarioAmbulatorial2',
         extraido_em: new Date().toISOString(),
         extraido_por: limpar(b.usuario_sistema),
-        versao_script: '0.5.0'
+        versao_script: '0.5.1'
       },
       identificacao: {
         nome: limpar(b.enti_nome_paciente),
@@ -375,32 +375,32 @@
     if (document.getElementById('sx-estilo')) return;
     var css = ''
       + '#sx-painel{position:fixed;right:18px;bottom:18px;z-index:2147483647;width:310px;'
-      + 'background:#13312c;color:#e6efec;border-radius:10px;'
+      + 'background:#1c1a18;color:#f4eee6;border-radius:10px;'
       + 'box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:Inter,Segoe UI,Arial,sans-serif;'
       + 'font-size:13px;line-height:1.45;overflow:hidden}'
       + '#sx-painel .sx-topo{display:flex;align-items:baseline;justify-content:space-between;'
-      + 'padding:10px 14px 0 14px;color:#8fb5ab;font-size:11px}'
-      + '#sx-painel .sx-fechar{background:none;border:0;color:#8fb5ab;font-size:16px;cursor:pointer;'
+      + 'padding:10px 14px 0 14px;color:#ada69d;font-size:11px}'
+      + '#sx-painel .sx-fechar{background:none;border:0;color:#ada69d;font-size:16px;cursor:pointer;'
       + 'line-height:1;padding:2px 4px;border-radius:4px}'
-      + '#sx-painel .sx-fechar:hover{color:#e6efec}'
+      + '#sx-painel .sx-fechar:hover{color:#f4eee6}'
       + '#sx-painel .sx-nome{padding:2px 14px 0 14px;font-size:17px;font-weight:600;letter-spacing:-.01em}'
-      + '#sx-painel .sx-sub{padding:4px 14px 10px 14px;color:#8fb5ab;font-size:12px}'
-      + '#sx-painel .sx-avisos{margin:0 14px 10px 14px;padding:8px 10px;background:#3d3113;'
-      + 'border-left:3px solid #d9a441;border-radius:0 5px 5px 0;color:#f0dfba;font-size:12px}'
+      + '#sx-painel .sx-sub{padding:4px 14px 10px 14px;color:#ada69d;font-size:12px}'
+      + '#sx-painel .sx-avisos{margin:0 14px 10px 14px;padding:8px 10px;background:#3a2818;'
+      + 'border-left:3px solid #f6c69a;border-radius:0 5px 5px 0;color:#f8dcc0;font-size:12px}'
       + '#sx-painel .sx-avisos p{margin:0 0 5px 0}'
       + '#sx-painel .sx-avisos p:last-child{margin:0}'
-      + '#sx-painel .sx-lacunas{margin:0 14px 10px 14px;color:#8fb5ab;font-size:11.5px}'
+      + '#sx-painel .sx-lacunas{margin:0 14px 10px 14px;color:#ada69d;font-size:11.5px}'
       + '#sx-painel .sx-acoes{display:flex;gap:8px;padding:0 14px 14px 14px}'
       + '#sx-painel .sx-acoes.sx-topo-acoes{padding-bottom:8px}'
       + '#sx-painel button.sx-btn{flex:1;padding:8px 10px;border:0;border-radius:6px;cursor:pointer;'
       + 'font-size:12.5px;font-family:inherit;font-weight:500}'
-      + '#sx-painel button.sx-primario{background:#5fb89f;color:#0d221e}'
-      + '#sx-painel button.sx-primario:hover{background:#74c9b1}'
-      + '#sx-painel button.sx-secundario{background:#204840;color:#cfe3dd}'
-      + '#sx-painel button.sx-secundario:hover{background:#2a5a50}'
-      + '#sx-painel button.sx-btn:focus-visible{outline:2px solid #9fd9c8;outline-offset:2px}'
+      + '#sx-painel button.sx-primario{background:#f6c69a;color:#1c1a18}'
+      + '#sx-painel button.sx-primario:hover{background:#f9d4b0}'
+      + '#sx-painel button.sx-secundario{background:#3a3734;color:#f4eee6}'
+      + '#sx-painel button.sx-secundario:hover{background:#4a4642}'
+      + '#sx-painel button.sx-btn:focus-visible{outline:2px solid #f6c69a;outline-offset:2px}'
       + '#sx-ocioso{cursor:pointer;position:fixed;right:18px;bottom:18px;z-index:2147483646;'
-      + 'background:#204840;color:#8fb5ab;border-radius:20px;padding:6px 13px;'
+      + 'background:#3a3734;color:#d9d2c8;border-radius:20px;padding:6px 13px;'
       + 'font-family:Inter,Segoe UI,Arial,sans-serif;font-size:11.5px;'
       + 'box-shadow:0 4px 14px rgba(0,0,0,.3);opacity:.85}';
     var tag = document.createElement('style');

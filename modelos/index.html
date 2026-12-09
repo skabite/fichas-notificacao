@@ -6,43 +6,44 @@
 <style>
 /* Lista de procedimentos → procedimento com abas (evolução, termo, cuidados…) → aba Imprimir no fim. Tons pastéis. */
 :root{
-  --bg:#f3f5f9;
-  --surface:#ffffff;
-  --ink:#202c38;
-  --muted:#5d6977;
-  --line:#dde4ed;
-  --accent:#3a6b9f;      /* links, títulos pequenos, foco */
-  --accent-soft:#e1ecf9; /* azul pastel: campo preenchido, hover */
-  --accent-line:#a9c5e8;
-  --prim:#c4daf3;        /* botão principal, aba e opção marcadas */
-  --prim-ink:#1a3552;
-  --prim-line:#9dbde3;
-  --blank:#fff1c2;       /* campo em branco: amarelo pastel */
-  --blank-ink:#6a4a00;
-  --blank-line:#dfb54a;
-  --ok:#2d6a4d;
-  --paper:#ffffff;       /* a folha é sempre clara */
-  --paper-ink:#1b1b1b;
-  --paper-line:#9aa3a7;
-  --paper-blank:#fff3c9; --paper-blank-line:#d8ab3d;
-  --paper-fill:#e5effb;  --paper-fill-line:#8fb2dd;
-  --paper-mark:#5f86b8;
+  /* paleta: off-white quente, laranja pastel claro, cinza um pouco mais claro que o grafite e preto */
+  --bg:#f4eee6;          /* off-white quente */
+  --surface:#fbf8f3;
+  --ink:#1c1a18;         /* preto */
+  --muted:#55514c;       /* cinza */
+  --line:#e2dacf;
+  --accent:#4a4642;      /* links, títulos pequenos, foco: cinza grafite claro */
+  --accent-soft:#ece5db; /* campo preenchido, hover, barra do paciente: bege neutro */
+  --accent-line:#c9bfb1;
+  --prim:#f6c69a;        /* botão principal, aba e opção marcadas: laranja pastel */
+  --prim-ink:#1c1a18;
+  --prim-line:#e7a872;
+  --blank:#fce2cb;       /* campo em branco: laranja bem claro */
+  --blank-ink:#7a3e12;
+  --blank-line:#db8e4f;
+  --ok:#1c1a18;
+  --paper:#fffdf9;       /* a folha é sempre clara */
+  --paper-ink:#1b1a18;
+  --paper-line:#a39c93;
+  --paper-blank:#fde6d0; --paper-blank-line:#d99158;
+  --paper-fill:#efe9e0;  --paper-fill-line:#b8ae9f;
+  --paper-mark:#7d756c;
   --ui:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono:"IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --serif:"Source Serif 4", Georgia, "Times New Roman", serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#13181f;--surface:#1b222b;--ink:#e4eaf0;--muted:#9aa7b4;--line:#2b3540;
-  --accent:#9cc0ea;--accent-soft:#22324a;--accent-line:#45648c;
-  --prim:#b4cff0;--prim-ink:#13263d;--prim-line:#b4cff0;
-  --blank:#3a2f13;--blank-ink:#f2d58a;--blank-line:#a48635;--ok:#90d2b2;
-  --paper:#f7f6f2;--paper-ink:#1b1b1b;--paper-line:#8d969a;color-scheme:dark}}
+  --bg:#161514;--surface:#211f1d;--ink:#f4eee6;--muted:#ada69d;--line:#363330;
+  --accent:#f6c69a;--accent-soft:#2c2926;--accent-line:#57524c;
+  --prim:#f6c69a;--prim-ink:#161514;--prim-line:#f6c69a;
+  --blank:#3a2818;--blank-ink:#f8cda6;--blank-line:#b8743e;--ok:#f4eee6;
+  --paper:#f7f2ea;--paper-ink:#1b1a18;--paper-line:#8f887f;color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#13181f;--surface:#1b222b;--ink:#e4eaf0;--muted:#9aa7b4;--line:#2b3540;
-  --accent:#9cc0ea;--accent-soft:#22324a;--accent-line:#45648c;
-  --prim:#b4cff0;--prim-ink:#13263d;--prim-line:#b4cff0;
-  --blank:#3a2f13;--blank-ink:#f2d58a;--blank-line:#a48635;--ok:#90d2b2;
-  --paper:#f7f6f2;--paper-ink:#1b1b1b;--paper-line:#8d969a;color-scheme:dark}
+  --bg:#161514;--surface:#211f1d;--ink:#f4eee6;--muted:#ada69d;--line:#363330;
+  --accent:#f6c69a;--accent-soft:#2c2926;--accent-line:#57524c;
+  --prim:#f6c69a;--prim-ink:#161514;--prim-line:#f6c69a;
+  --blank:#3a2818;--blank-ink:#f8cda6;--blank-line:#b8743e;--ok:#f4eee6;
+  --paper:#f7f2ea;--paper-ink:#1b1a18;--paper-line:#8f887f;color-scheme:dark}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -128,7 +129,7 @@ button{cursor:pointer}
 .pill.calc-p{border-bottom-style:dotted;cursor:default}
 
 /* folha */
-.papel{background:var(--paper);color:var(--paper-ink);border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 28px rgba(20,40,50,.12);padding:clamp(18px,5vw,44px);font:14px/1.5 var(--serif);overflow-wrap:anywhere}
+.papel{background:var(--paper);color:var(--paper-ink);border-radius:4px;box-shadow:0 1px 2px rgba(40,28,15,.08),0 8px 28px rgba(40,28,15,.12);padding:clamp(18px,5vw,44px);font:14px/1.5 var(--serif);overflow-wrap:anywhere}
 .papel h1{font-size:18px;line-height:1.25;margin:0 0 10px;font-weight:600;text-wrap:balance;text-transform:uppercase;letter-spacing:.01em}
 .papel h2{font-size:15px;margin:16px 0 6px;font-weight:600}
 .papel p{margin:0 0 7px;text-align:justify}
@@ -136,14 +137,14 @@ button{cursor:pointer}
 .papel ul,.papel ol{margin:0 0 8px;padding-left:1.3em}
 .papel li{margin-bottom:3px}
 .papel table{width:100%;border-collapse:collapse;font-size:12.5px;margin:6px 0 10px}
-.papel th,.papel td{border:1px solid #c9cdd0;padding:4px 6px;text-align:left;vertical-align:top}
-.papel th{background:#f1f3f4}
+.papel th,.papel td{border:1px solid #d6cfc5;padding:4px 6px;text-align:left;vertical-align:top}
+.papel th{background:#f3eee7}
 .papel .tabela{overflow-x:auto}
 .papel .checks{display:flex;flex-wrap:wrap;gap:4px 20px}
 .papel .assin{margin-top:34px;border-top:1px solid #333;padding-top:3px;font-size:12.5px;max-width:440px}
 .papel .assin span{display:none}
 .papel .local{margin-top:10px;text-align:right}
-.papel .caixa{border:1px solid #999;padding:10px 12px;margin:10px 0}
+.papel .caixa{border:1px solid #a39c93;padding:10px 12px;margin:10px 0}
 .papel .caixa p:last-child{margin-bottom:0}
 .papel .nota{margin-top:22px;font-size:12px;font-style:italic;color:#555}
 .papel .folheto li{margin-bottom:8px}
@@ -158,14 +159,14 @@ textarea.inl{display:block;width:100%;min-height:3.2em;resize:vertical;margin-to
 .chk{font:inherit;border:0;background:var(--paper-blank);border-radius:2px;padding:0 2px;color:inherit;font-size:16px;line-height:1}
 
 /* formulário oficial com campos por cima */
-.fundo{position:relative;container-type:inline-size;background:var(--paper);box-shadow:0 1px 2px rgba(0,0,0,.08),0 8px 28px rgba(20,40,50,.12);border-radius:2px;overflow:hidden}
+.fundo{position:relative;container-type:inline-size;background:var(--paper);box-shadow:0 1px 2px rgba(40,28,15,.08),0 8px 28px rgba(40,28,15,.12);border-radius:2px;overflow:hidden}
 .fundo img{display:block;width:100%;height:auto}
-.ov{position:absolute;transform:translateY(-100%);border:0;background:rgba(255,240,190,.8);color:#0d2a8a;font:500 1.7cqw/1.2 var(--ui);text-align:left;padding:.2cqw .5cqw;border-radius:.4cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:2.4cqw}
-.ov.cheio{background:rgba(220,233,250,.6)}
-.ov.opc{background:rgba(220,225,228,.45)}
+.ov{position:absolute;transform:translateY(-100%);border:0;background:rgba(253,226,203,.85);color:#1c1a18;font:500 1.7cqw/1.2 var(--ui);text-align:left;padding:.2cqw .5cqw;border-radius:.4cqw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:2.4cqw}
+.ov.cheio{background:rgba(236,229,219,.7)}
+.ov.opc{background:rgba(226,220,212,.5)}
 .ov.area{transform:none;white-space:pre-wrap;overflow:auto;align-content:start}
-.ov:empty::after{content:attr(data-r);color:#8a6400;font-style:italic}
-.ov.opc:empty::after{color:#77838a}
+.ov:empty::after{content:attr(data-r);color:#7a3e12;font-style:italic}
+.ov.opc:empty::after{color:#7d756c}
 
 /* barra de ação */
 .barra{position:sticky;bottom:0;z-index:4;background:var(--bg);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding-top:10px;padding-bottom:max(10px, env(safe-area-inset-bottom, 0px));margin-top:8px}
@@ -195,7 +196,7 @@ textarea.inl{display:block;width:100%;min-height:3.2em;resize:vertical;margin-to
 .imp .btn.prim{width:100%;height:52px;font-size:16px}
 .imp-nota{margin:0;color:var(--muted);font-size:14px}
 
-.veu{position:fixed;inset:0;background:rgba(5,15,20,.35);z-index:20}
+.veu{position:fixed;inset:0;background:rgba(28,26,24,.35);z-index:20}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;margin:0 auto;max-width:600px;background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 0 0;
   padding:16px max(16px, env(safe-area-inset-right,0px)) max(16px, env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:12px;box-shadow:0 -10px 40px rgba(0,0,0,.18);max-height:80vh;overflow:auto}
 .sh-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -911,7 +912,7 @@ function conteudo(m, v, ed, p){
   const ctrls = [];
   if (m.rascunho) ed.append(avisoRascunho());
   if (m.tipo === 'evolucao'){
-    ed.append(el('p', 'dica', 'Toque nos trechos destacados para mudar. Amarelo indica o que falta; tracejado cinza é opcional.'));
+    ed.append(el('p', 'dica', 'Toque nos trechos destacados para mudar. Laranja indica o que falta; tracejado cinza é opcional.'));
     const ks = chaves(m);
     if (ks.length) ed.append(painelAjustes(m, v, ks, ctrls));
     const folha = el('article', 'evo'); ed.append(folha);
@@ -923,7 +924,7 @@ function conteudo(m, v, ed, p){
       status(m, v);
     };
   } else if (m.fundo){
-    ed.append(el('p', 'dica', 'Toque nos campos amarelos do formulário para preencher. Na impressão, só o texto sai por cima do formulário.'));
+    ed.append(el('p', 'dica', 'Toque nos campos em laranja do formulário para preencher. Na impressão, só o texto sai por cima do formulário.'));
     const fundo = el('div', 'fundo');
     const img = el('img'); img.src = m.fundo; img.alt = m.titulo; fundo.append(img);
     const bts = m.campos.map(c => {
