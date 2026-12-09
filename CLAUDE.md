@@ -10,6 +10,7 @@ Ferramentas de apoio à APS (medicina de família, Santa Maria – RS).
   - Dados de paciente nunca vão para o armazenamento do navegador.
   - A impressão conta as páginas de cada via para o frente e verso. Se mudar a margem do `@page`, mudar também a área útil em `paginasDe()`.
   - Campos de data são texto com máscara dd/mm/aaaa. Não usar `<input type="date">`: o formato dele muda com o idioma do navegador.
+  - "Colar do SIGSS" (botão na barra do paciente, ou Ctrl+V fora de um campo) lê o JSON do botão "Copiar JSON" do userscript do SIGSS (repositório privado skabite/Extrator, pasta `sigss-userscript/`). É o mesmo formato que o preenchedor de fichas de lá já lê. `lerSigss()` usa `_meta.origem`, `_meta.extraido_em`, `identificacao`, `residencia`, `contato`, `naturalidade` e `vinculo`: se o userscript mudar esses nomes, mudar aqui também. Nenhuma IA participa desse caminho.
 - `sigss/`: favorito (bookmarklet) que lança vários procedimentos de uma vez no SIGSS de Santa Maria. Editar `lancar.js` e rodar `python3 sigss/montar.py` para gerar o `index.html` de instalação. Usa as funções da própria tela (`grava`, `novo`, `selectItemChosen`). Não guardar HAR nem nada com dados de paciente no repositório.
 - `fichas/`, `indice.json`, `fontes.md`, `baixar.py`: fichas de notificação do SINAN.
 
