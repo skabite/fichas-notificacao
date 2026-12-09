@@ -13,7 +13,7 @@ Ferramentas de apoio à APS (medicina de família, Santa Maria – RS).
   - Campos de data são texto com máscara dd/mm/aaaa. Não usar `<input type="date">`: o formato dele muda com o idioma do navegador.
   - Os dados do paciente chegam do userscript do SIGSS (`sigss/sigss-identificacao.user.js`) de dois jeitos, e `lerSigss()` lê os dois: o botão "Abrir termos" do painel manda a captura por postMessage (só é aceita de `gestaosaude.santamaria.rs.gov.br`; a aba do SIGSS repete até ouvir "recebido"), e "Colar do SIGSS" (ou Ctrl+V fora de um campo) lê o texto do botão "Copiar JSON". É o mesmo formato que o preenchedor de fichas do Extrator já lê. `lerSigss()` usa `_meta.origem`, `_meta.extraido_em`, `identificacao`, `residencia`, `contato`, `naturalidade` e `vinculo`: se o userscript mudar esses nomes, mudar aqui também. Nenhuma IA participa desse caminho.
 - `sigss/`:
-  - `sigss-identificacao.user.js`: userscript (Tampermonkey) que lê a identificação do paciente aberto no SIGSS e abre este app já preenchido. É cópia idêntica de `sigss-userscript/sigss-extrator-identificacao.user.js` do repositório privado skabite/Extrator, onde ficam os testes de contrato. Mudar lá, copiar para cá sem alterar nada e subir a `@version`: o Tampermonkey atualiza sozinho por este endereço (`@updateURL`). O cabeçalho não leva o nome do autor (pedido dele).
+  - `sigss-identificacao.user.js`: userscript (Tampermonkey) que lê a identificação do paciente aberto no SIGSS e abre este app já preenchido. É cópia idêntica de `sigss-userscript/sigss-extrator-identificacao.user.js` do repositório privado skabite/Extrator, onde ficam os testes de contrato. Mudar lá, copiar para cá sem alterar nada e subir a `@version`. **Não se atualiza sozinho** (`@downloadURL none`, desde a 0.5.2): o script roda dentro do prontuário, e atualizar deste site público faria da conta do GitHub uma chave para pôr código no SIGSS de todo PC que o instalou. Versão nova = reinstalar na mão pelo link. Nunca religar. O cabeçalho não leva o nome do autor (pedido dele).
   - favorito (bookmarklet) que lança vários procedimentos de uma vez no SIGSS de Santa Maria. Editar `lancar.js` e rodar `python3 sigss/montar.py` para gerar o `index.html` de instalação. Usa as funções da própria tela (`grava`, `novo`, `selectItemChosen`).
   - Não guardar HAR nem nada com dados de paciente no repositório.
 - `fichas/`, `indice.json`, `fontes.md`, `baixar.py`: fichas de notificação do SINAN.
@@ -21,6 +21,7 @@ Ferramentas de apoio à APS (medicina de família, Santa Maria – RS).
 ## Preferências do usuário
 
 - Layout em tons pastéis e limpo, só com o essencial na tela.
+- Paleta (escolhida por ele em 09/12/2026): off-white quente, laranja pastel claro, cinza um pouco mais claro que o grafite e preto. No app, laranja marca o que está selecionado, o botão principal e o campo que falta preencher; bege neutro marca o campo preenchido. Vale também para a página do favorito (`sigss/modelo.html`) e para o painel do userscript do SIGSS. As variáveis ficam no `:root` do `modelos/index.html`, com a versão escura logo abaixo; contraste conferido (texto 4,5:1 ou mais).
 - Datas sempre em dd/mm/aaaa, inclusive nos termos.
 - Texto sem marcas de texto gerado por IA:
   - sem comparações frequentes ("mais X que Y", "em vez de", "X, mas não Y");
