@@ -7,6 +7,7 @@ Ferramentas de apoio à APS (medicina de família, Santa Maria – RS).
 - `modelos/`: app "Evoluções e Termos" (`index.html`, `modelos.js`, `img/`). Publicado como artifact em https://claude.ai/artifact/D6Nb8JuYgwzXRtzaxeBzm5; atualizar sempre no mesmo link.
   - `modelos.js` tem os textos (MODELOS) e a lista de procedimentos com as abas de cada um (PROCEDIMENTOS).
   - Textos que vieram do serviço ficam como estão. Texto escrito pelo Claude entra com `rascunho: true` até o usuário aprovar.
+  - Em 09/12/2026 os modelos foram conferidos palavra por palavra com os Word originais da Policlínica (16 arquivos). Ficaram de propósito: acentos corrigidos ("estéreis", "íris"), pontos finais acrescentados, listas com marcador e os campos do app no lugar das lacunas. Não vieram originais de "TCLE de DIU com bloqueio anestésico" nem de "Cuidados após inserção de DIU de cobre". A imagem de fundo da requisição de AP é idêntica à do serviço.
   - Dados de paciente nunca vão para o armazenamento do navegador.
   - A impressão conta as páginas de cada via para o frente e verso. Se mudar a margem do `@page`, mudar também a área útil em `paginasDe()`.
   - Campos de data são texto com máscara dd/mm/aaaa. Não usar `<input type="date">`: o formato dele muda com o idioma do navegador.

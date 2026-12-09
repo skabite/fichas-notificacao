@@ -597,7 +597,7 @@ ${EXPLIQUEI("inseriu o implante")}
   campos: [],
   corpo: `
 <h1>Contraindicações e cuidados do DIU</h1>
-<h2>Contraindicações (DIU)</h2>
+<h2>CONTRAINDICAÇÕES (DIU):</h2>
 <ul>
 <li>Distorção da cavidade uterina;</li>
 <li>Endometrite pós-parto ou após aborto nos últimos três meses;</li>
@@ -610,7 +610,7 @@ ${EXPLIQUEI("inseriu o implante")}
 <li>Cervicite mucopurulenta;</li>
 <li>Alergia a qualquer componente do dispositivo, principalmente ao Cobre.</li>
 </ul>
-<h2>Contraindicações (DIU hormonal)</h2>
+<h2>CONTRAINDICAÇÕES (DIU HORMONAL):</h2>
 <p><b>1. Contraindicações universais:</b></p>
 <ul>
 <li>Gestação ou suspeita de gravidez;</li>
@@ -631,10 +631,10 @@ ${EXPLIQUEI("inseriu o implante")}
 <li>Tumores hepáticos malignos ou benignos;</li>
 <li>Doença hepática aguda.</li>
 </ul>
-<h2>Cuidados</h2>
+<h2>CUIDADOS:</h2>
 <ul>
 <li>O DIU costuma ser eficaz se introduzido em menos de 48 horas do parto, com ou sem aleitamento, desde que não haja infecção puerperal; ou após 4 semanas do parto;</li>
-<li>Menstruação intensa ou dolorosa: geralmente melhora em 3-6 meses;</li>
+<li>Menstruação intensa ou dolorosa: Geralmente melhora em 3-6 meses;</li>
 <li>Levar absorvente e informar que pode ocorrer pequeno sangramento após o procedimento;</li>
 <li>Ultrassonografia deverá ser solicitada se:
   <ul>
@@ -801,22 +801,22 @@ ${EXPLIQUEI("inseriu o implante")}
 <p>Nome: {nome} &nbsp; Data de nasc.: {nasc} &nbsp; Idade: {idade}</p>
 <p>Endereço: {endereco}</p>
 <p>Telefone: {telefone} &nbsp; CPF: {cpf}</p>
-<div class="caixa"><b>Procedimento ou cirurgia solicitada/indicada:</b><br>{procedimento}</div>
+<div class="caixa"><b>PROCEDIMENTO OU CIRURGIA SOLICITADA/INDICADA</b><br>{procedimento}</div>
 <p><b>1. O que é uma cirurgia ou procedimento invasivo?</b> Cirurgia é uma forma de tratamento por meio da utilização de processos operatórios (com necessidade de incisões na pele ou mucosas) e instrumentais. Um procedimento invasivo é uma forma de tratamento que também requer o uso de instrumentais para realização de procedimentos no meio interno do paciente, seja para tratamento ou para diagnóstico.</p>
 <p><b>2. Porque serei submetido(a) a este procedimento/cirurgia?</b> Conforme explicação prévia de meu médico(a), entendi a necessidade e as vantagens da realização do procedimento ou cirurgia, seja para tratamento ou para diagnóstico.</p>
 <p><b>3. Precisa de anestesia local?</b> Sim, para que o procedimento seja sem dor e confortável. No caso de não realização da anestesia, o procedimento proposto pode não ser realizado. A anestesia pode ser realizada em qualquer procedimento cirúrgico, invasivo ou diagnóstico em que haja dor ou incômodo para o paciente desde que os benefícios superem os riscos de realizar a anestesia. A imensa maioria dos procedimentos cirúrgicos ou invasivos só é possível devido à anestesia, que é um procedimento seguro permitindo inclusive a realização de procedimentos cirúrgicos ou invasivos em pacientes graves. A anestesia envolve diversos riscos e pode levar a uma série de complicações e efeitos colaterais com diferentes níveis de gravidade. Na anestesia regional, a qual utilizamos em cirurgias ambulatoriais, as complicações poderão ser as seguintes: Cefaleia (raquianestesia e anestesia peridural), Infecção, Lesão nervosa, Falha parcial ou total da técnica, Intoxicação por anestésico local, Parada cardiorrespiratória, Óbito.</p>
 <p><b>4. Quais os riscos e desconfortos de um procedimento/cirurgia?</b> Na maioria dos procedimentos cirúrgicos, a paciente poderá apresentar dor depois da cirurgia, que será amenizada com medicações. É comum um inchaço na área operada e poderá ocorrer também alteração da sensibilidade. Sempre haverá formação da cicatriz, permanente, que pode ficar grossa (queloide), podendo também deixar alguma mancha em decorrência da cicatrização. Existe também o risco de infecção após uma cirurgia, mesmo que todos os cuidados para evitar que isto aconteça sejam tomados. Haverá sempre um risco menor de sangramento e hemorragia no local, podendo acumular líquidos como linfa (seroma) e sangue (hematoma) que podem drenar através dos pontos, sem configurar falha no cuidado. Poderá ocorrer deiscência (abertura dos pontos) e haver necessidade de outros procedimentos cirúrgicos no futuro para correção. Todo procedimento e cirurgia aumenta o risco de tromboembolismo (sangue coagulado de uma veia que se desloca de seu local de formação e migra para um dos pulmões). O risco de óbito existe, mas geralmente é muito baixo e depende do procedimento a ser realizado e do estado prévio de saúde do paciente. Mais raramente, existe também o risco de necrose (desvitalização do tecido), que podem necessitar de novas cirurgias reparadoras, às vezes com resultados somente paliativos. Alguns pacientes apresentam transtornos do comportamento afetivo (ansiedade ou depressão) após resultados cirúrgicos abaixo de suas expectativas.</p>
 <p><b>5. E se algo não correr como esperado?</b> Neste caso, concordo e autorizo meu médico(a) a realizar, durante o procedimento, todos os atos necessários para preservar minha vida, inclusive transfusão de sangue e hemocomponentes, modificar a técnica cirúrgica definida e novos exames ou procedimentos diferentes daqueles propostos inicialmente, para o melhor resultado da minha cirurgia.</p>
 <div class="caixa">
-<p><b>Deve ser preenchido pelo paciente ou responsável</b></p>
+<p><b>DEVE SER PREENCHIDO PELO PACIENTE OU RESPONSÁVEL</b></p>
 <p>Diante do exposto, declaro que li e entendi os riscos e benefícios referentes ao procedimento, tendo a oportunidade de esclarecer minhas dúvidas. Também entendi que, a qualquer momento e sem necessidade de explicação, poderei revogar este consentimento e desistir do procedimento proposto (antes que o procedimento/cirurgia se realize), sem qualquer penalização ou prejuízo do meu cuidado. Autorizo que qualquer órgão ou tecido removido cirurgicamente durante o procedimento realizado seja encaminhado para exames complementares, desde que necessário para o esclarecimento diagnóstico e terapêutico. Os riscos e benefícios, complicações potenciais e alternativas me foram explicadas claramente pelo médico(a). Também estou ciente que podem ocorrer complicações durante o tratamento/procedimento, assim como podem ser necessárias a modificação da proposta inicial em virtude de situações imprevistas. Estou ciente de que a documentação produzida com a realização de meu procedimento/cirurgia, sejam fotos ou vídeos, bem como dados do meu prontuário, podem servir como fonte de consultas para pesquisas e publicações científicas, bem como sua divulgação no meio acadêmico, para fins educacionais.</p>
-<p class="checks"><span>{quem=paciente} PACIENTE</span><span>{quem=responsavel} RESPONSÁVEL (preencher grau de parentesco)</span></p>
+<p class="checks"><span>{quem=paciente} PACIENTE ou</span><span>{quem=responsavel} RESPONSÁVEL – Neste caso, preencher grau de parentesco.</span></p>
 <p>Nome legível: <span class="ln longa"></span></p>
-<p>Assinatura: <span class="ln"></span> &nbsp; Grau de parentesco: <span class="ln"></span></p>
+<p>Assinatura: <span class="ln"></span> &nbsp; Grau de Parentesco: <span class="ln"></span></p>
 <p>RG ou CPF: <span class="ln"></span> &nbsp; {cidade}, {data}</p>
 </div>
 <div class="caixa">
-<p><b>Deve ser preenchido pelo médico(a)</b></p>
+<p><b>DEVE SER PREENCHIDO PELO MÉDICO(A)</b></p>
 <p>Declaro que expliquei de forma clara e objetiva todo o procedimento, exame, tratamento e/ou cirurgia ao paciente e/ou seu responsável, assim como os benefícios, riscos e alternativas, tendo respondido a perguntas para esclarecer todas as dúvidas pertinentes. De acordo com meu entendimento, o paciente e/ou seu responsável legal está em condições de compreender o tratamento/procedimento proposto/desejado.</p>
 <p>Assinatura e carimbo do profissional: <span class="ln longa"></span></p>
 <p>{cidade}, {data}</p>
