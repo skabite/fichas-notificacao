@@ -104,6 +104,7 @@ button{cursor:pointer}
 .rot{font-size:14px;font-weight:700}
 .ajuda{color:var(--muted);font-size:13px}
 .ajuda.erro{color:var(--blank-ink);font-weight:700}
+.ajuda a{color:var(--accent);font-weight:700}
 
 .ed{display:flex;flex-direction:column;gap:14px;padding-bottom:16px}
 .dica{margin:0;color:var(--muted);font-size:14px}
@@ -601,10 +602,13 @@ function dataSigss(s){
   return '';
 }
 const pareceSigss = t => /"_meta"/.test(t) && /"identificacao"/.test(t);
-function lerSigss(texto){
-  let d;
-  try { d = JSON.parse(String(texto).replace(/^﻿/, '').trim()); }
-  catch(e){ return { erro: 'Não reconheci o texto colado. No SIGSS, clique em Copiar JSON de novo e cole aqui.' }; }
+// aceita o texto colado ou o objeto que chega do botão "Abrir termos"
+function lerSigss(entrada){
+  let d = entrada;
+  if (typeof entrada === 'string'){
+    try { d = JSON.parse(entrada.replace(/^﻿/, '').trim()); }
+    catch(e){ return { erro: 'Não reconheci o texto colado. No SIGSS, clique em Copiar JSON de novo e cole aqui.' }; }
+  }
   if (!d || typeof d !== 'object' || !d.identificacao || typeof d.identificacao !== 'object' || !/sigss/i.test(limpo(d._meta && d._meta.origem)))
     return { erro: 'Este texto não veio do painel do SIGSS. Lá, clique em Copiar JSON e cole aqui.' };
   const id = d.identificacao, res = d.residencia || {}, con = d.contato || {}, nat = d.naturalidade || {}, vin = d.vinculo || {};
@@ -654,13 +658,18 @@ function abrirColar(){
   sheetCtx = null;
   document.getElementById('sh-t').textContent = 'Colar do SIGSS';
   const ajuda = document.getElementById('sh-a');
-  const dica = 'Com o paciente aberto no SIGSS, clique em Copiar JSON no painel do canto da tela e cole aqui (Ctrl+V). Os dados não ficam salvos.';
-  ajuda.textContent = dica; ajuda.classList.remove('erro');
+  const dica = 'No painel do SIGSS, clique em Abrir termos: este app abre já preenchido. Ou clique em Copiar JSON e cole aqui (Ctrl+V). Os dados não ficam salvos.';
+  const mostraDica = () => {
+    ajuda.classList.remove('erro'); ajuda.textContent = dica + ' Sem o painel no SIGSS? Com o Tampermonkey no Firefox, ';
+    const a = el('a', null, 'instale o script do SIGSS'); a.href = SCRIPT_SIGSS; a.target = '_blank'; a.rel = 'noopener';
+    ajuda.append(a, '.');
+  };
+  mostraDica();
   const box = document.getElementById('sh-c'); box.innerHTML = '';
   const w = el('div', 'inp');
   const ta = document.createElement('textarea'); ta.placeholder = 'Cole aqui'; ta.setAttribute('aria-label', 'Texto copiado do SIGSS');
   ta.addEventListener('input', () => {
-    if (!cheio(ta.value)){ ajuda.textContent = dica; ajuda.classList.remove('erro'); return; }
+    if (!cheio(ta.value)){ mostraDica(); return; }
     const r = lerSigss(ta.value);
     if (r.erro){ ajuda.textContent = r.erro; ajuda.classList.add('erro'); return; }
     fecharSheet(); aplicarSigss(r);
@@ -679,6 +688,22 @@ document.addEventListener('paste', e => {
   e.preventDefault();
   const r = lerSigss(txt);
   if (r.erro) toast(r.erro, 5000); else { fecharSheet(); aplicarSigss(r); }
+});
+/* Botão "Abrir termos" do script do SIGSS: a captura chega direto da aba do SIGSS (postMessage),
+   sem área de transferência. Só aceita mensagem que vem do endereço do SIGSS. A aba do SIGSS
+   repete o envio até ouvir "recebido"; o mesmo pedido não é aplicado duas vezes. */
+const SCRIPT_SIGSS = 'https://skabite.github.io/fichas-notificacao/sigss/sigss-identificacao.user.js';
+const ORIGEM_SIGSS = /^https?:\/\/gestaosaude\.santamaria\.rs\.gov\.br(:\d+)?$/;
+let ultimoPedido = '';
+window.addEventListener('message', e => {
+  const d = e.data;
+  if (!ORIGEM_SIGSS.test(e.origin) || !d || d.app !== 'evolucoes-termos' || d.tipo !== 'paciente') return;
+  try { if (e.source) e.source.postMessage({ app: 'evolucoes-termos', tipo: 'recebido', pedido: d.pedido }, e.origin); } catch(err){}
+  if (!d.pedido || d.pedido === ultimoPedido) return;
+  ultimoPedido = d.pedido;
+  const r = lerSigss(d.captura);
+  if (r.erro){ toast(r.erro, 5000); return; }
+  fecharSheet(); aplicarSigss(r);
 });
 
 /* ---------- tela inicial ---------- */
