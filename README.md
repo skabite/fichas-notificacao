@@ -29,3 +29,10 @@ Ferramentas de apoio à atenção primária de Santa Maria (RS). Rodam no navega
 ## Para quem mexe no código
 
 O mapa das pastas e as regras estão no [CLAUDE.md](CLAUDE.md). Para atualizar as fichas e a lista: `python3 baixar.py`.
+
+## Licença
+
+- **Textos escritos para o projeto:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Pode usar e adaptar, citando a fonte.
+- **Código:** MIT (ver `LICENSE`). O script do SIGSS (`sigss/sigss-identificacao.user.js`) é GPL-3.0, como o projeto de onde ele vem.
+
+Ficam de fora, porque não são do projeto: os modelos de evolução, termo e orientação que vieram do serviço, a imagem da requisição de anatomopatológico, as fichas do SINAN (Ministério da Saúde) e as fontes de `modelos/fontes/`, que têm licença própria (OFL).
