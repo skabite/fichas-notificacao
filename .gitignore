@@ -1,3 +1,18 @@
+# Pasta de trabalho local (rascunhos e páginas baixadas na pesquisa das fichas)
 work/
+
+# Download pela metade do baixar.py
+*.part
+
+# Python
 __pycache__/
-site/pdf/
+*.pyc
+
+# Cópias de trabalho do Claude Code (worktrees)
+.claude/
+
+# Playwright, se for instalado aqui só para os testes
+node_modules/
+
+# Captura de rede do navegador: pode ter dado de paciente, nunca sobe
+*.har

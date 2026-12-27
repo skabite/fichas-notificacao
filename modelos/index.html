@@ -1,8 +1,10 @@
 <title>Evoluções e Termos</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<!-- Trava de segurança (CSP): a página só carrega o que vem do próprio site e não consegue mandar
+     dado de paciente para fora (sem fetch, sem imagem ou fonte de outro endereço, sem formulário).
+     Mesma trava da cópia pública do Extrator. Se precisar de algo de fora, rever aqui de propósito. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<link rel="stylesheet" href="fontes/fontes.css">
 <style>
 /* Lista de procedimentos → procedimento com abas (evolução, termo, cuidados…) → aba Imprimir no fim. Tons pastéis. */
 :root{
